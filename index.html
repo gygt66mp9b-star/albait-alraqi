@@ -1,0 +1,1029 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>البيت الراقي - نظام المحاسبة</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Splash Screen -->
+    <div id="splash-screen" class="splash-screen">
+        <div class="splash-content">
+            <div class="splash-logo">
+                <i class="fas fa-building"></i>
+            </div>
+            <h1>البيت الراقي</h1>
+            <p>نظام المحاسبة المتكامل</p>
+            <div class="splash-loading">
+                <div class="loading-bar"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Login Screen -->
+    <div id="login-screen" class="login-screen hidden">
+        <div class="login-container">
+            <div class="login-logo">
+                <i class="fas fa-building"></i>
+                <h2>البيت الراقي</h2>
+            </div>
+            <form id="login-form" class="login-form">
+                <div class="form-group">
+                    <label><i class="fas fa-user"></i> اسم المستخدم</label>
+                    <input type="text" id="username" placeholder="أدخل اسم المستخدم" value="admin">
+                </div>
+                <div class="form-group">
+                    <label><i class="fas fa-lock"></i> كلمة المرور</label>
+                    <input type="password" id="password" placeholder="أدخل كلمة المرور" value="admin">
+                </div>
+                <button type="submit" class="btn-login">
+                    <i class="fas fa-sign-in-alt"></i> تسجيل الدخول
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Main App -->
+    <div id="main-app" class="main-app hidden">
+        <!-- Sidebar -->
+        <aside id="sidebar" class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <i class="fas fa-building"></i>
+                    <span>البيت الراقي</span>
+                </div>
+                <button id="close-sidebar" class="close-sidebar">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="#" class="nav-item active" data-page="dashboard">
+                    <i class="fas fa-chart-pie"></i>
+                    <span>لوحة التحكم</span>
+                </a>
+                <a href="#" class="nav-item" data-page="employees">
+                    <i class="fas fa-users"></i>
+                    <span>الموظفين</span>
+                </a>
+                <a href="#" class="nav-item" data-page="materials">
+                    <i class="fas fa-boxes"></i>
+                    <span>المواد الأولية</span>
+                </a>
+                <a href="#" class="nav-item" data-page="recipes">
+                    <i class="fas fa-flask"></i>
+                    <span>الوصفات / التركيبات</span>
+                </a>
+                <a href="#" class="nav-item" data-page="inventory">
+                    <i class="fas fa-warehouse"></i>
+                    <span>المخزون</span>
+                </a>
+                <a href="#" class="nav-item" data-page="invoices">
+                    <i class="fas fa-file-invoice-dollar"></i>
+                    <span>الفواتير</span>
+                </a>
+                <a href="#" class="nav-item" data-page="accounts">
+                    <i class="fas fa-handshake"></i>
+                    <span>الحسابات الآجلة</span>
+                </a>
+                <a href="#" class="nav-item" data-page="payments">
+                    <i class="fas fa-money-bill-wave"></i>
+                    <span>المدفوعات</span>
+                </a>
+                <a href="#" class="nav-item" data-page="reports">
+                    <i class="fas fa-chart-bar"></i>
+                    <span>التقارير</span>
+                </a>
+                <a href="#" class="nav-item" data-page="settings">
+                    <i class="fas fa-cog"></i>
+                    <span>الإعدادات</span>
+                </a>
+            </nav>
+            <div class="sidebar-footer">
+                <div class="sync-status">
+                    <i class="fas fa-sync-alt" id="sync-icon"></i>
+                    <span id="sync-text">متصل</span>
+                </div>
+                <button id="logout-btn" class="logout-btn">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span>تسجيل الخروج</span>
+                </button>
+            </div>
+        </aside>
+
+        <!-- Overlay for mobile -->
+        <div id="sidebar-overlay" class="sidebar-overlay"></div>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Top Header -->
+            <header class="top-header">
+                <button id="menu-toggle" class="menu-toggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <div class="header-title" id="page-title">لوحة التحكم</div>
+                <div class="header-actions">
+                    <div class="search-box">
+                        <i class="fas fa-search"></i>
+                        <input type="text" id="global-search" placeholder="بحث سريع...">
+                    </div>
+                    <button class="notification-btn">
+                        <i class="fas fa-bell"></i>
+                        <span class="badge" id="notification-count">0</span>
+                    </button>
+                    <div class="user-info">
+                        <span id="user-name">المستخدم</span>
+                        <i class="fas fa-user-circle"></i>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Page Content -->
+            <div id="page-content" class="page-content">
+                <!-- Dashboard Page -->
+                <div id="dashboard-page" class="page active">
+                    <div class="dashboard-stats">
+                        <div class="stat-card">
+                            <div class="stat-icon" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+                                <i class="fas fa-money-bill-wave"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3 id="total-sales">0 ر.س</h3>
+                                <p>إجمالي المبيعات</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">
+                                <i class="fas fa-shopping-cart"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3 id="total-purchases">0 ر.س</h3>
+                                <p>إجمالي المشتريات</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);">
+                                <i class="fas fa-users"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3 id="total-employees">0</h3>
+                                <p>الموظفين</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon" style="background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);">
+                                <i class="fas fa-box"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3 id="total-products">0</h3>
+                                <p>المنتجات في المخزون</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="dashboard-row">
+                        <div class="dashboard-card">
+                            <div class="card-header">
+                                <h3><i class="fas fa-chart-line"></i> حركة المبيعات</h3>
+                            </div>
+                            <div class="chart-container">
+                                <canvas id="sales-chart"></canvas>
+                            </div>
+                        </div>
+                        <div class="dashboard-card">
+                            <div class="card-header">
+                                <h3><i class="fas fa-exclamation-triangle"></i> تنبيهات المخزون</h3>
+                            </div>
+                            <div class="alerts-list" id="inventory-alerts">
+                                <p class="no-data">لا توجد تنبيهات حالياً</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="dashboard-row">
+                        <div class="dashboard-card">
+                            <div class="card-header">
+                                <h3><i class="fas fa-clock"></i> آخر الفواتير</h3>
+                            </div>
+                            <div class="recent-invoices" id="recent-invoices">
+                                <p class="no-data">لا توجد فواتير حالياً</p>
+                            </div>
+                        </div>
+                        <div class="dashboard-card">
+                            <div class="card-header">
+                                <h3><i class="fas fa-handshake"></i> الحسابات الآجلة</h3>
+                            </div>
+                            <div class="pending-accounts" id="pending-accounts">
+                                <p class="no-data">لا توجد حسابات آجلة</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Employees Page -->
+                <div id="employees-page" class="page">
+                    <div class="page-actions">
+                        <button class="btn-primary" onclick="showModal('employee-modal')">
+                            <i class="fas fa-plus"></i> إضافة موظف
+                        </button>
+                        <button class="btn-secondary" onclick="exportToPDF('employees')">
+                            <i class="fas fa-file-pdf"></i> تصدير PDF
+                        </button>
+                    </div>
+                    <div class="data-table-container">
+                        <table class="data-table" id="employees-table">
+                            <thead>
+                                <tr>
+                                    <th>#</th>
+                                    <th>الاسم</th>
+                                    <th>المنصب</th>
+                                    <th>الراتب</th>
+                                    <th>تاريخ التعيين</th>
+                                    <th>الحالة</th>
+                                    <th>الإجراءات</th>
+                                </tr>
+                            </thead>
+                            <tbody id="employees-tbody">
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Materials Page -->
+                <div id="materials-page" class="page">
+                    <div class="page-actions">
+                        <button class="btn-primary" onclick="showModal('material-modal')">
+                            <i class="fas fa-plus"></i> إضافة مادة
+                        </button>
+                        <button class="btn-secondary" onclick="exportToPDF('materials')">
+                            <i class="fas fa-file-pdf"></i> تصدير PDF
+                        </button>
+                    </div>
+                    <div class="data-table-container">
+                        <table class="data-table" id="materials-table">
+                            <thead>
+                                <tr>
+                                    <th>#</th>
+                                    <th>اسم المادة</th>
+                                    <th>الوحدة</th>
+                                    <th>السعر</th>
+                                    <th>المورد</th>
+                                    <th>الإجراءات</th>
+                                </tr>
+                            </thead>
+                            <tbody id="materials-tbody">
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Inventory Page -->
+                <div id="inventory-page" class="page">
+                    <div class="page-actions">
+                        <button class="btn-primary" onclick="showModal('inventory-modal')">
+                            <i class="fas fa-plus"></i> إضافة منتج
+                        </button>
+                        <button class="btn-secondary" onclick="exportToPDF('inventory')">
+                            <i class="fas fa-file-pdf"></i> تصدير PDF
+                        </button>
+                    </div>
+                    <div class="data-table-container">
+                        <table class="data-table" id="inventory-table">
+                            <thead>
+                                <tr>
+                                    <th>#</th>
+                                    <th>المنتج</th>
+                                    <th>الكمية</th>
+                                    <th>الحد الأدنى</th>
+                                    <th>الحالة</th>
+                                    <th>الإجراءات</th>
+                                </tr>
+                            </thead>
+                            <tbody id="inventory-tbody">
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Invoices Page -->
+                <div id="invoices-page" class="page">
+                    <div class="page-actions">
+                        <button class="btn-primary" onclick="showModal('invoice-modal')">
+                            <i class="fas fa-plus"></i> فاتورة جديدة
+                        </button>
+                        <button class="btn-secondary" onclick="exportToPDF('invoices')">
+                            <i class="fas fa-file-pdf"></i> تصدير PDF
+                        </button>
+                    </div>
+                    <div class="tabs">
+                        <button class="tab-btn active" data-tab="sales-invoices">فواتير البيع</button>
+                        <button class="tab-btn" data-tab="purchase-invoices">فواتير الشراء</button>
+                    </div>
+                    <div class="tab-content active" id="sales-invoices">
+                        <div class="data-table-container">
+                            <table class="data-table" id="sales-invoices-table">
+                                <thead>
+                                    <tr>
+                                        <th>رقم الفاتورة</th>
+                                        <th>العميل</th>
+                                        <th>التاريخ</th>
+                                        <th>المبلغ</th>
+                                        <th>الحالة</th>
+                                        <th>الإجراءات</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="sales-invoices-tbody">
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <div class="tab-content" id="purchase-invoices">
+                        <div class="data-table-container">
+                            <table class="data-table" id="purchase-invoices-table">
+                                <thead>
+                                    <tr>
+                                        <th>رقم الفاتورة</th>
+                                        <th>المورد</th>
+                                        <th>التاريخ</th>
+                                        <th>المبلغ</th>
+                                        <th>الحالة</th>
+                                        <th>الإجراءات</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="purchase-invoices-tbody">
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Accounts Page -->
+                <div id="accounts-page" class="page">
+                    <div class="page-actions">
+                        <button class="btn-primary" onclick="showModal('account-modal')">
+                            <i class="fas fa-plus"></i> إضافة حساب
+                        </button>
+                        <button class="btn-secondary" onclick="exportToPDF('accounts')">
+                            <i class="fas fa-file-pdf"></i> تصدير PDF
+                        </button>
+                    </div>
+                    <div class="tabs">
+                        <button class="tab-btn active" data-tab="customers">العملاء</button>
+                        <button class="tab-btn" data-tab="suppliers">الموردين</button>
+                    </div>
+                    <div class="tab-content active" id="customers">
+                        <div class="data-table-container">
+                            <table class="data-table" id="customers-table">
+                                <thead>
+                                    <tr>
+                                        <th>الاسم</th>
+                                        <th>الهاتف</th>
+                                        <th>الرصيد</th>
+                                        <th>الإجراءات</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="customers-tbody">
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <div class="tab-content" id="suppliers">
+                        <div class="data-table-container">
+                            <table class="data-table" id="suppliers-table">
+                                <thead>
+                                    <tr>
+                                        <th>الاسم</th>
+                                        <th>الهاتف</th>
+                                        <th>الرصيد</th>
+                                        <th>الإجراءات</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="suppliers-tbody">
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Payments Page -->
+                <div id="payments-page" class="page">
+                    <div class="page-actions">
+                        <button class="btn-primary" onclick="showModal('payment-modal')">
+                            <i class="fas fa-plus"></i> تسجيل دفعة
+                        </button>
+                        <button class="btn-secondary" onclick="exportToPDF('payments')">
+                            <i class="fas fa-file-pdf"></i> تصدير PDF
+                        </button>
+                    </div>
+                    <div class="data-table-container">
+                        <table class="data-table" id="payments-table">
+                            <thead>
+                                <tr>
+                                    <th>#</th>
+                                    <th>التاريخ</th>
+                                    <th>الجهة</th>
+                                    <th>النوع</th>
+                                    <th>المبلغ</th>
+                                    <th>طريقة الدفع</th>
+                                    <th>الإجراءات</th>
+                                </tr>
+                            </thead>
+                            <tbody id="payments-tbody">
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Recipes Page -->
+                <div id="recipes-page" class="page">
+                    <div class="page-actions">
+                        <button class="btn-primary" onclick="showModal('recipe-modal')">
+                            <i class="fas fa-plus"></i> إضافة وصفة جديدة
+                        </button>
+                    </div>
+                    <div class="recipes-grid" id="recipes-grid">
+                        <p class="no-data">لا توجد وصفات بعد</p>
+                    </div>
+                </div>
+
+                <!-- Reports Page -->
+                <div id="reports-page" class="page">
+                    <div class="reports-grid">
+                        <div class="report-card" onclick="generateReport('sales')">
+                            <i class="fas fa-chart-line"></i>
+                            <h3>تقرير المبيعات</h3>
+                            <p>تفاصيل المبيعات اليومية والشهرية</p>
+                        </div>
+                        <div class="report-card" onclick="generateReport('purchases')">
+                            <i class="fas fa-shopping-bag"></i>
+                            <h3>تقرير المشتريات</h3>
+                            <p>تفاصيل المشتريات والمصروفات</p>
+                        </div>
+                        <div class="report-card" onclick="generateReport('inventory')">
+                            <i class="fas fa-warehouse"></i>
+                            <h3>تقرير المخزون</h3>
+                            <p>حالة المخزون والمنتجات</p>
+                        </div>
+                        <div class="report-card" onclick="generateReport('financial')">
+                            <i class="fas fa-balance-scale"></i>
+                            <h3>التقرير المالي</h3>
+                            <p>الأرباح والخسائر والميزانية</p>
+                        </div>
+                        <div class="report-card" onclick="generateReport('employees')">
+                            <i class="fas fa-users"></i>
+                            <h3>تقرير الموظفين</h3>
+                            <p>الرواتب والحضور</p>
+                        </div>
+                        <div class="report-card" onclick="generateReport('customers')">
+                            <i class="fas fa-handshake"></i>
+                            <h3>كشف حساب العملاء</h3>
+                            <p>الأرصدة والمعاملات</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Settings Page -->
+                <div id="settings-page" class="page">
+                    <div class="settings-container">
+                        <div class="settings-card">
+                            <h3><i class="fas fa-building"></i> معلومات الشركة</h3>
+                            <form id="company-form">
+                                <div class="form-group">
+                                    <label>اسم الشركة</label>
+                                    <input type="text" id="company-name" value="البيت الراقي">
+                                </div>
+                                <div class="form-group">
+                                    <label>العنوان</label>
+                                    <input type="text" id="company-address" placeholder="عنوان الشركة">
+                                </div>
+                                <div class="form-group">
+                                    <label>الهاتف</label>
+                                    <input type="text" id="company-phone" placeholder="رقم الهاتف">
+                                </div>
+                                <div class="form-group">
+                                    <label>البريد الإلكتروني</label>
+                                    <input type="email" id="company-email" placeholder="البريد الإلكتروني">
+                                </div>
+                                <button type="submit" class="btn-primary">حفظ</button>
+                            </form>
+                        </div>
+                        <div class="settings-card">
+                            <h3><i class="fas fa-sync-alt"></i> المزامنة</h3>
+                            <div class="sync-settings">
+                                <div class="form-group">
+                                    <label>حساب Google Drive</label>
+                                    <input type="text" id="google-account" placeholder="لم يتم الربط بعد">
+                                </div>
+                                <button class="btn-primary" onclick="connectGoogle()">
+                                    <i class="fab fa-google"></i> ربط بحساب Google
+                                </button>
+                                <button class="btn-secondary" onclick="syncNow()">
+                                    <i class="fas fa-sync-alt"></i> مزامنة الآن
+                                </button>
+                            </div>
+                        </div>
+                        <div class="settings-card">
+                            <h3><i class="fas fa-database"></i> النسخ الاحتياطي</h3>
+                            <div class="backup-actions">
+                                <button class="btn-primary" onclick="exportData()">
+                                    <i class="fas fa-download"></i> تصدير البيانات
+                                </button>
+                                <button class="btn-secondary" onclick="importData()">
+                                    <i class="fas fa-upload"></i> استيراد البيانات
+                                </button>
+                                <input type="file" id="import-file" accept=".json" style="display:none">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Modals -->
+    <!-- Employee Modal -->
+    <div id="employee-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="employee-modal-title">إضافة موظف</h3>
+                <button class="close-modal" onclick="closeModal('employee-modal')">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <form id="employee-form">
+                <input type="hidden" id="employee-id">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>الاسم الكامل *</label>
+                        <input type="text" id="emp-name" required>
+                    </div>
+                    <div class="form-group">
+                        <label>رقم الهاتف</label>
+                        <input type="tel" id="emp-phone">
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>المنصب *</label>
+                        <input type="text" id="emp-position" required>
+                    </div>
+                    <div class="form-group">
+                        <label>الراتب *</label>
+                        <input type="number" id="emp-salary" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>تاريخ التعيين</label>
+                        <input type="date" id="emp-hire-date">
+                    </div>
+                    <div class="form-group">
+                        <label>الحالة</label>
+                        <select id="emp-status">
+                            <option value="active">نشط</option>
+                            <option value="inactive">غير نشط</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>ملاحظات</label>
+                    <textarea id="emp-notes" rows="3"></textarea>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn-secondary" onclick="closeModal('employee-modal')">إلغاء</button>
+                    <button type="submit" class="btn-primary">حفظ</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Material Modal -->
+    <div id="material-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="material-modal-title">إضافة مادة أولية</h3>
+                <button class="close-modal" onclick="closeModal('material-modal')">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <form id="material-form">
+                <input type="hidden" id="material-id">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>اسم المادة *</label>
+                        <input type="text" id="mat-name" required>
+                    </div>
+                    <div class="form-group">
+                        <label>الوحدة *</label>
+                        <select id="mat-unit" required>
+                            <option value="كجم">كيلوجرام</option>
+                            <option value="متر">متر</option>
+                            <option value="قطعة">قطعة</option>
+                            <option value="لتر">لتر</option>
+                            <option value="م2">متر مربع</option>
+                            <option value="م3">متر مكعب</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>سعر الوحدة *</label>
+                        <input type="number" id="mat-price" step="0.01" required>
+                    </div>
+                    <div class="form-group">
+                        <label>المورد</label>
+                        <input type="text" id="mat-supplier">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>ملاحظات</label>
+                    <textarea id="mat-notes" rows="3"></textarea>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn-secondary" onclick="closeModal('material-modal')">إلغاء</button>
+                    <button type="submit" class="btn-primary">حفظ</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Inventory Modal -->
+    <div id="inventory-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="inventory-modal-title">إضافة منتج للمخزون</h3>
+                <button class="close-modal" onclick="closeModal('inventory-modal')">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <form id="inventory-form">
+                <input type="hidden" id="inv-id">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>اسم المنتج *</label>
+                        <input type="text" id="inv-name" required>
+                    </div>
+                    <div class="form-group">
+                        <label>الكمية *</label>
+                        <input type="number" id="inv-quantity" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>الحد الأدنى للتنبيه</label>
+                        <input type="number" id="inv-min" value="5">
+                    </div>
+                    <div class="form-group">
+                        <label>الوحدة</label>
+                        <select id="inv-unit">
+                            <option value="قطعة">قطعة</option>
+                            <option value="كجم">كيلوجرام</option>
+                            <option value="متر">متر</option>
+                            <option value="لتر">لتر</option>
+                            <option value="علبة">علبة</option>
+                            <option value="كرتون">كرتون</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>ملاحظات</label>
+                    <textarea id="inv-notes" rows="3"></textarea>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn-secondary" onclick="closeModal('inventory-modal')">إلغاء</button>
+                    <button type="submit" class="btn-primary">حفظ</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Invoice Modal -->
+    <div id="invoice-modal" class="modal modal-large">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="invoice-modal-title">فاتورة جديدة</h3>
+                <button class="close-modal" onclick="closeModal('invoice-modal')">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <form id="invoice-form">
+                <input type="hidden" id="invoice-id">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>نوع الفاتورة *</label>
+                        <select id="inv-type" required>
+                            <option value="sale">فاتورة بيع</option>
+                            <option value="purchase">فاتورة شراء</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>الجهة *</label>
+                        <input type="text" id="inv-party" placeholder="اسم العميل/المورد" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>التاريخ</label>
+                        <input type="date" id="inv-date" required>
+                    </div>
+                    <div class="form-group">
+                        <label>طريقة الدفع</label>
+                        <select id="inv-payment">
+                            <option value="cash">نقدي</option>
+                            <option value="credit">آجل</option>
+                            <option value="bank">تحويل بنكي</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>مبلغ الحسم ($)</label>
+                        <input type="number" id="inv-discount" placeholder="0.00" min="0" step="0.01" value="0">
+                    </div>
+                    <div class="form-group">
+                        <label>الإجمالي بعد الحسم</label>
+                        <input type="number" id="inv-after-discount" placeholder="0.00" readonly style="background: #f5f0eb;">
+                    </div>
+                </div>
+                <div class="invoice-items">
+                    <h4>الأصناف</h4>
+                    <div id="invoice-items-list">
+                        <div class="invoice-item-row">
+                            <input type="text" placeholder="البيان" class="item-desc">
+                            <input type="number" placeholder="الكمية" class="item-qty" value="1">
+                            <input type="number" placeholder="السعر" class="item-price">
+                            <input type="number" placeholder="الإجمالي" class="item-total" readonly>
+                            <button type="button" class="btn-remove-item" onclick="removeItem(this)">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <button type="button" class="btn-add-item" onclick="addInvoiceItem()">
+                        <i class="fas fa-plus"></i> إضافة صنف
+                    </button>
+                </div>
+                <div class="invoice-summary">
+                    <div class="summary-row">
+                        <span>المجموع:</span>
+                        <span id="inv-subtotal">0.00 $</span>
+                    </div>
+                    <div class="summary-row discount-row" id="discount-display" style="display: none; color: #e74c3c;">
+                        <span>الحسم:</span>
+                        <span id="inv-discount-display">0.00 $</span>
+                    </div>
+                    <div class="summary-row" style="font-size: 1.3rem; border-top: 2px solid #e8e0d6; padding-top: 12px; margin-top: 8px;">
+                        <span>الإجمالي النهائي:</span>
+                        <span id="inv-total">0.00 $</span>
+                    </div>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn-secondary" onclick="closeModal('invoice-modal')">إلغاء</button>
+                    <button type="submit" class="btn-primary">حفظ الفاتورة</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Account Modal -->
+    <div id="account-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="account-modal-title">إضافة حساب</h3>
+                <button class="close-modal" onclick="closeModal('account-modal')">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <form id="account-form">
+                <input type="hidden" id="account-id">
+                <div class="form-group">
+                    <label>نوع الحساب *</label>
+                    <select id="acc-type" required>
+                        <option value="customer">عميل</option>
+                        <option value="supplier">مورد</option>
+                    </select>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>الاسم *</label>
+                        <input type="text" id="acc-name" required>
+                    </div>
+                    <div class="form-group">
+                        <label>رقم الهاتف</label>
+                        <input type="tel" id="acc-phone">
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>الرصيد الافتتاحي</label>
+                        <input type="number" id="acc-balance" value="0">
+                    </div>
+                    <div class="form-group">
+                        <label>نوع الرصيد</label>
+                        <select id="acc-balance-type">
+                            <option value="debit">عليه (مدين)</option>
+                            <option value="credit">له (دائن)</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>العنوان</label>
+                    <input type="text" id="acc-address">
+                </div>
+                <div class="form-group">
+                    <label>ملاحظات</label>
+                    <textarea id="acc-notes" rows="3"></textarea>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn-secondary" onclick="closeModal('account-modal')">إلغاء</button>
+                    <button type="submit" class="btn-primary">حفظ</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Recipe Modal -->
+    <div id="recipe-modal" class="modal modal-large">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="recipe-modal-title">إضافة وصفة جديدة</h3>
+                <button class="close-modal" onclick="closeModal('recipe-modal')">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <form id="recipe-form">
+                <input type="hidden" id="recipe-id">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>اسم المنتج النهائي *</label>
+                        <input type="text" id="recipe-name" placeholder="مثال: بيتي فور" required>
+                    </div>
+                    <div class="form-group">
+                        <label>الوحدة *</label>
+                        <select id="recipe-unit" required>
+                            <option value="كغ">كيلوغرام</option>
+                            <option value="قطعة">قطعة</option>
+                            <option value="علبة">علبة</option>
+                            <option value="كرتون">كرتون</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>ملاحظات</label>
+                    <textarea id="recipe-notes" rows="2" placeholder="طريقة التحضير أو ملاحظات..."></textarea>
+                </div>
+
+                <div class="recipe-ingredients">
+                    <h4><i class="fas fa-list-ul"></i> المواد الأولية المطلوبة</h4>
+                    <div id="recipe-ingredients-list">
+                        <div class="recipe-ingredient-row">
+                            <select class="ingredient-material" required>
+                                <option value="">اختر المادة</option>
+                            </select>
+                            <input type="number" class="ingredient-qty" placeholder="الكمية" step="0.01" min="0.01" required>
+                            <select class="ingredient-unit">
+                                <option value="غ">غرام</option>
+                                <option value="كغ">كيلوغرام</option>
+                                <option value="مل">ملليلتر</option>
+                                <option value="لتر">لتر</option>
+                                <option value="ملعقة">ملعقة</option>
+                            </select>
+                            <button type="button" class="btn-remove-item" onclick="removeIngredient(this)">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <button type="button" class="btn-add-item" onclick="addRecipeIngredient()">
+                        <i class="fas fa-plus"></i> إضافة مادة
+                    </button>
+                </div>
+
+                <div class="modal-actions">
+                    <button type="button" class="btn-secondary" onclick="closeModal('recipe-modal')">إلغاء</button>
+                    <button type="submit" class="btn-primary">حفظ الوصفة</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Payment Modal -->
+    <div id="payment-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="payment-modal-title">تسجيل دفعة</h3>
+                <button class="close-modal" onclick="closeModal('payment-modal')">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <form id="payment-form">
+                <input type="hidden" id="payment-id">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>التاريخ *</label>
+                        <input type="date" id="pay-date" required>
+                    </div>
+                    <div class="form-group">
+                        <label>الجهة *</label>
+                        <input type="text" id="pay-party" placeholder="اسم العميل/المورد" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>نوع الدفعة *</label>
+                        <select id="pay-type" required>
+                            <option value="in">وارد (استلام)</option>
+                            <option value="out">صادر (دفع)</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>المبلغ *</label>
+                        <input type="number" id="pay-amount" step="0.01" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>طريقة الدفع</label>
+                        <select id="pay-method">
+                            <option value="cash">نقدي</option>
+                            <option value="bank">تحويل بنكي</option>
+                            <option value="check">شيك</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>رقم المرجع</label>
+                        <input type="text" id="pay-ref" placeholder="رقم الشيك/التحويل">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>ملاحظات</label>
+                    <textarea id="pay-notes" rows="3"></textarea>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn-secondary" onclick="closeModal('payment-modal')">إلغاء</button>
+                    <button type="submit" class="btn-primary">حفظ</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Account Statement Modal -->
+    <div id="statement-modal" class="modal modal-large">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="statement-title">كشف حساب</h3>
+                <button class="close-modal" onclick="closeModal('statement-modal')">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="statement-content">
+                <div class="statement-header-info">
+                    <h4 id="stmt-name"></h4>
+                    <p id="stmt-phone"></p>
+                </div>
+                <div class="statement-summary">
+                    <div class="stmt-box">
+                        <span>إجمالي المدين</span>
+                        <strong id="stmt-debit">0.00</strong>
+                    </div>
+                    <div class="stmt-box">
+                        <span>إجمالي الدائن</span>
+                        <strong id="stmt-credit">0.00</strong>
+                    </div>
+                    <div class="stmt-box highlight">
+                        <span>الرصيد</span>
+                        <strong id="stmt-balance">0.00</strong>
+                    </div>
+                </div>
+                <div class="data-table-container">
+                    <table class="data-table" id="statement-table">
+                        <thead>
+                            <tr>
+                                <th>التاريخ</th>
+                                <th>البيان</th>
+                                <th>مدين</th>
+                                <th>دائن</th>
+                                <th>الرصيد</th>
+                            </tr>
+                        </thead>
+                        <tbody id="statement-tbody">
+                        </tbody>
+                    </table>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn-secondary" onclick="closeModal('statement-modal')">إغلاق</button>
+                    <button type="button" class="btn-primary" onclick="exportStatementPDF()">
+                        <i class="fas fa-file-pdf"></i> تصدير PDF
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notifications -->
+    <div id="toast-container" class="toast-container"></div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
